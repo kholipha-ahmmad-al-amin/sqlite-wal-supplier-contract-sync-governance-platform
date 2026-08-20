@@ -1,0 +1,2 @@
+CREATE TABLE supplier_contract_sync_index (contract_id VARCHAR(100) PRIMARY KEY, supplier_id VARCHAR(100) NOT NULL, version INT NOT NULL, state VARCHAR(32) NOT NULL);
+CREATE TABLE supplier_contract_sync_audits (id BIGINT PRIMARY KEY, contract_id VARCHAR(100) NOT NULL REFERENCES supplier_contract_sync_index(contract_id), action VARCHAR(80) NOT NULL, actor_role VARCHAR(80) NOT NULL, occurred_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);
